@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Student Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-bracket">&lt;</span>SUJAY M H<span class="logo-bracket">/&gt;</span>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+      <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+      <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+      <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+    </ul>
+    <a href="sujay_resume.pdf" class="btn-primary nav-cta">Resume <i class="fas fa-arrow-up-right-from-square"></i></a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-elements">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grid-lines"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-text reveal">
+        <p class="hero-greeting">Hi, I am</p>
+        <h1 class="hero-name">SUJAY </h1>
+        <div class="hero-role">
+          <span class="role-static">I'm a </span>
+          <span class="role-dynamic" id="typed-text"></span><span class="typed-cursor">|</span>
+        </div>
+        <p class="hero-bio">
+          A curious and driven student developer focused on building practical, efficient, and visually appealing digital solutions. Currently pursuing a degree while continuously learning, experimenting, and turning ideas into real-world projects.
+        </p>
+        <div class="hero-socials">
+          <a href="https://www.instagram.com/sujay_m_h27?igsh=MXhlc3AyaWt4MW05NQ==" target="_blank" class="social-btn" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://github.com/sujaymh27" target="_blank" class="social-btn" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/sujay-mallikarjun-huralikoppi-15284a32b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-btn" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View Projects <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn-outline">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal-right">
+        <div class="hero-card">
+          <div class="card-glow"></div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num" data-target="2">0</span><span class="accent">+</span>
+              <p>Projects</p>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num" data-target="5">0</span><span class="accent">+</span>
+              <p>Technologies</p>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num" data-target="2">0</span><span class="accent">+</span>
+              <p>Years Coding</p>
+            </div>
+          </div>
+          <div class="floating-tag tag-1"><i class="fab fa-react"></i> Git</div>
+          <div class="floating-tag tag-2"><i class="fab fa-python"></i> Python</div>
+          <div class="floating-tag tag-3"><i class="fab fa-js"></i> Java</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Who I Am</span>
+        <h2 class="section-title">About <span class="accent">Me</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <div class="about-img-placeholder">
+            <div class="img-glow"></div>
+            <div class="img-frame">
+              <img src="port.png" alt="Sujay" class="about-img">
+            </div>
+            <div class="img-decoration dec-1"></div>
+            <div class="img-decoration dec-2"></div>
+          </div>
+        </div>
+
+        <div class="about-content reveal-right">
+          <h3 class="about-subtitle">Student & Developer</h3>
+          <p class="about-text">
+            Hey there! I'm a <span class="accent">Information Science student</span> with a deep passion for building things on the web. I love turning ideas into real, working projects — whether it's a sleek frontend, a useful app, or experimenting with something completely new.
+          </p>
+          <p class="about-text">
+            When I'm not studying or coding, I'm exploring new technologies, contributing to open-source, or just grinding LeetCode. I believe in <span class="accent">learning by doing</span> and I'm always working on something.
+          </p>
+
+          <div class="about-details">
+            <div class="detail-item">
+              <i class="fas fa-graduation-cap accent"></i>
+              <div>
+                <strong>Education</strong>
+                <span>BE in Information Science · 2nd Year</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-map-marker-alt accent"></i>
+              <div>
+                <strong>Location</strong>
+                <span>Shivamogga, India</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-code accent"></i>
+              <div>
+                <strong>Focus</strong>
+                <span>Full Stack & AI</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="sujay_resume.pdf" class="btn-primary" id="resume-btn">
+            Download Resume <i class="fas fa-download"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section class="skills section" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">What I Know</span>
+        <h2 class="section-title">My <span class="accent">Skills</span></h2>
+      </div>
+
+      <div class="skills-grid reveal">
+        <div class="skill-category">
+          <h3 class="category-title"><i class="fas fa-laptop-code accent"></i> Languages </h3>
+          <div class="skill-items">
+            <div class="skill-chip">HTML</div>
+            <div class="skill-chip">CSS</div>
+            <div class="skill-chip">JavaScript</div>
+            <div class="skill-chip">Python</div>
+            <div class="skill-chip">Java</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3 class="category-title"><i class="fas fa-tools accent"></i> Tools & Others</h3>
+          <div class="skill-items">
+            <div class="skill-chip">Git & GitHub</div>
+            <div class="skill-chip">VS Code</div>
+            <div class="skill-chip">Figma</div>
+            <div class="skill-chip">Claude AI</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-bars reveal">
+        <h3 class="bars-title">Proficiency</h3>
+        <div class="bars-grid">
+          <div class="bar-item">
+            <div class="bar-label"><span>HTML / CSS</span><span class="bar-pct">90%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>JavaScript</span><span class="bar-pct">50%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="50"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>Python</span><span class="bar-pct">80%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>Java</span><span class="bar-pct">80%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>Git</span><span class="bar-pct">85%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section class="projects section" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">What I've Built</span>
+        <h2 class="section-title">My <span class="accent">Projects</span></h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card reveal" data-delay="0">
+          <div class="project-top">
+            <div class="project-icon"><i class="fas fa-store"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/sujaymh27/NeuroVikas.git" class="proj-link" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">NeuroVikas</h3>
+          <p class="project-desc">A full-stack platform designed to support neurodivergent students through adaptive learning. Built with a focus on user-friendly design, it delivers personalized experiences to make learning more accessible and effective.</p>
+        </div>
+
+        <div class="project-card reveal" data-delay="100">
+          <div class="project-top">
+            <div class="project-icon"><i class="fas fa-cloud-sun"></i></div>
+            <div class="project-links">
+              <a href="" class="proj-link" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">ForgeSight</h3>
+          <p class="project-desc">ForgeSight is a predictive maintenance agent designed to detect potential issues early and optimize system performance. Built with a focus on real-time insights, it helps reduce downtime and improve operational efficiency.</p>
+          <div class="project-tags">
+          </div>
+        </div>
+
+      </div> <!-- /projects-grid -->
+    </div> <!-- /container -->
+  </section> <!-- /projects -->
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Let's Connect</span>
+        <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="contact-lead">Have a project idea, a question, or just want to say hi? My inbox is always open. I'm happy to collaborate!</p>
+
+          <div class="contact-links">
+            <a href="https://www.instagram.com/sujay_m_h27?igsh=MXhlc3AyaWt4MW05NQ==" target="_blank" class="contact-link">
+              <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+              <div>
+                <strong>Instagram</strong>
+                <span>sujay_m_h27</span>
+              </div>
+              <i class="fas fa-arrow-right contact-arrow"></i>
+            </a>
+            <a href="https://github.com/sujaymh27" target="_blank" class="contact-link">
+              <div class="contact-icon"><i class="fab fa-github"></i></div>
+              <div>
+                <strong>GitHub</strong>
+                <span>github.com/sujaymh27</span>
+              </div>
+              <i class="fas fa-arrow-right contact-arrow"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/sujay-mallikarjun-huralikoppi-15284a32b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="contact-link">
+              <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+              <div>
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/sujay-mallikarjun-huralikoppi-15284a32b</span>
+              </div>
+              <i class="fas fa-arrow-right contact-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>Sujay M H<span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-copy">Designed & Built by <span class="accent">Sujay M H</span> · 2025</p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/sujay_m_h27?igsh=MXhlc3AyaWt4MW05NQ==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://github.com/sujaymh27" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/sujay-mallikarjun-huralikoppi-15284a32b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
