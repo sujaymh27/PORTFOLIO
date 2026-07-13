@@ -77,10 +77,10 @@ highlightNav();
 
 /* ========== TYPED TEXT ========== */
 const roles = [
-  'Student Developer 👨‍💻',
-  'Frontend Enthusiast 🎨',
-  'Problem Solver 🧠',
-  'Tech Learner 🚀',
+  'Student Developer',
+  'Frontend Enthusiast',
+  'Problem Solver',
+  'Tech Learner',
 ];
 let roleIndex = 0, charIndex = 0, isDeleting = false;
 const typedEl = document.getElementById('typed-text');
@@ -174,7 +174,7 @@ form && form.addEventListener('submit', e => {
 
   if (!name || !email || !message) {
     note.textContent = 'Please fill in all fields.';
-    note.style.color = '#f26419';
+    note.style.color = '#8052ff';
     return;
   }
 
@@ -209,15 +209,101 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
-/* ========== PARALLAX ORBS ========== */
-window.addEventListener('mousemove', e => {
-  const xRatio = (e.clientX / window.innerWidth  - 0.5) * 2;
-  const yRatio = (e.clientY / window.innerHeight - 0.5) * 2;
-  const orb1 = document.querySelector('.orb-1');
-  const orb2 = document.querySelector('.orb-2');
-  if (orb1) orb1.style.transform = `translate(${xRatio * 20}px, ${yRatio * 15}px)`;
-  if (orb2) orb2.style.transform = `translate(${xRatio * -15}px, ${yRatio * -10}px)`;
-});
+/* ========== TRIANGLE CONSTELLATIONS ========== */
+function setupTriangleConstellation(canvas, options = {}) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const colors = ['#8052ff', '#ffb829', '#15846e', '#9b5cff', '#2da8ff', '#ff5ca8'];
+  const particles = [];
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let rafId = 0;
+
+  function brainPoint() {
+    const side = Math.random() < 0.5 ? -1 : 1;
+    const lobe = Math.random();
+    const angle = Math.random() * Math.PI * 2;
+    const radius = Math.sqrt(Math.random());
+    const cx = width * (side < 0 ? 0.43 : 0.57);
+    const cy = height * (lobe < 0.45 ? 0.43 : 0.56);
+    const rx = width * (lobe < 0.45 ? 0.26 : 0.21);
+    const ry = height * (lobe < 0.45 ? 0.28 : 0.22);
+    return {
+      x: cx + Math.cos(angle) * rx * radius,
+      y: cy + Math.sin(angle) * ry * radius
+    };
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(1, rect.width || window.innerWidth);
+    height = Math.max(1, rect.height || window.innerHeight);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    particles.length = 0;
+
+    const count = options.ambient
+      ? Math.min(180, Math.floor((width * height) / 10000))
+      : Math.min(850, Math.floor((width * height) / 420));
+
+    for (let i = 0; i < count; i++) {
+      const point = options.ambient
+        ? { x: Math.random() * width, y: Math.random() * height }
+        : brainPoint();
+      particles.push({
+        x: point.x,
+        y: point.y,
+        baseX: point.x,
+        baseY: point.y,
+        size: Math.random() * (options.ambient ? 2.2 : 3.4) + 1.2,
+        drift: Math.random() * 0.8 + 0.25,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: options.ambient ? Math.random() * 0.28 + 0.08 : Math.random() * 0.5 + 0.32
+      });
+    }
+  }
+
+  function drawTriangle(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.globalAlpha = p.alpha;
+    ctx.strokeStyle = p.color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.size);
+    ctx.lineTo(p.size * 0.9, p.size * 0.7);
+    ctx.lineTo(-p.size * 0.9, p.size * 0.7);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function animate(time) {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach((p, index) => {
+      const wave = time * 0.001 * p.drift + index;
+      p.x = p.baseX + Math.cos(wave) * (options.ambient ? 8 : 5);
+      p.y = p.baseY + Math.sin(wave * 0.86) * (options.ambient ? 10 : 6);
+      p.angle += p.spin;
+      drawTriangle(p);
+    });
+    rafId = requestAnimationFrame(animate);
+  }
+
+  resize();
+  animate(0);
+  window.addEventListener('resize', resize);
+  return () => cancelAnimationFrame(rafId);
+}
+
+setupTriangleConstellation(document.getElementById('brain-constellation'));
+setupTriangleConstellation(document.getElementById('particle-field'), { ambient: true });
 
 /* ========== SKILL CHIP HOVER RIPPLE ========== */
 document.querySelectorAll('.skill-chip').forEach(chip => {
@@ -225,7 +311,7 @@ document.querySelectorAll('.skill-chip').forEach(chip => {
     const ripple = document.createElement('span');
     ripple.style.cssText = `
       position:absolute; border-radius:50%;
-      width:60px; height:60px; background:rgba(242,100,25,0.25);
+      width:60px; height:60px; background:rgba(128,82,255,0.25);
       transform:translate(-50%,-50%) scale(0);
       animation:rippleAnim 0.5s ease-out forwards;
       pointer-events:none;

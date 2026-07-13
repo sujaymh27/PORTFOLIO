@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio | Student Developer</title>
+  <title>Sujay M H | Student Developer</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
@@ -21,7 +21,7 @@
   <!-- ========== NAVBAR ========== -->
   <nav class="navbar" id="navbar">
     <div class="nav-logo">
-      <span class="logo-bracket">&lt;</span>SUJAY M H<span class="logo-bracket">/&gt;</span>
+      <span class="logo-mark" aria-hidden="true"></span>SUJAY M H
     </div>
     <ul class="nav-links" id="nav-links">
       <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
@@ -38,16 +38,12 @@
 
   <!-- ========== HERO ========== -->
   <section class="hero" id="home">
-    <div class="hero-bg-elements">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="grid-lines"></div>
-    </div>
+    <canvas class="particle-field" id="particle-field" aria-hidden="true"></canvas>
 
     <div class="hero-content">
       <div class="hero-text reveal">
-        <p class="hero-greeting">Hi, I am</p>
-        <h1 class="hero-name">SUJAY </h1>
+        <p class="hero-greeting">Student Developer</p>
+        <h1 class="hero-name">Sujay M H</h1>
         <div class="hero-role">
           <span class="role-static">I'm a </span>
           <span class="role-dynamic" id="typed-text"></span><span class="typed-cursor">|</span>
@@ -73,27 +69,8 @@
       </div>
 
       <div class="hero-visual reveal-right">
-        <div class="hero-card">
-          <div class="card-glow"></div>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-num" data-target="2">0</span><span class="accent">+</span>
-              <p>Projects</p>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-              <span class="stat-num" data-target="5">0</span><span class="accent">+</span>
-              <p>Technologies</p>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-              <span class="stat-num" data-target="2">0</span><span class="accent">+</span>
-              <p>Years Coding</p>
-            </div>
-          </div>
-          <div class="floating-tag tag-1"><i class="fab fa-react"></i> Git</div>
-          <div class="floating-tag tag-2"><i class="fab fa-python"></i> Python</div>
-          <div class="floating-tag tag-3"><i class="fab fa-js"></i> Java</div>
+        <div class="hero-constellation" aria-hidden="true">
+          <canvas id="brain-constellation"></canvas>
         </div>
       </div>
     </div>
@@ -308,9 +285,7 @@
   <!-- ========== FOOTER ========== -->
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-logo">
-        <span class="logo-bracket">&lt;</span>Sujay M H<span class="logo-bracket">/&gt;</span>
-      </div>
+      <div class="footer-logo"><span class="logo-mark" aria-hidden="true"></span>Sujay M H</div>
       <p class="footer-copy">Designed & Built by <span class="accent">Sujay M H</span> · 2025</p>
       <div class="footer-socials">
         <a href="https://instagram.com/sujay_m_h27?igsh=MXhlc3AyaWt4MW05NQ==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
