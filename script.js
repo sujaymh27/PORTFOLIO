@@ -2,39 +2,68 @@
    PORTFOLIO — script.js
    ============================================ */
 
+/* ========== THEME TOGGLE ========== */
+const themeToggle = document.getElementById('theme-toggle');
+const rootEl = document.documentElement;
+
+function applyTheme(theme) {
+  rootEl.setAttribute('data-theme', theme);
+  if (themeToggle) {
+    const isLight = theme === 'light';
+    themeToggle.innerHTML = isLight
+      ? '<i class="fas fa-moon" aria-hidden="true"></i>'
+      : '<i class="fas fa-sun" aria-hidden="true"></i>';
+    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+  }
+}
+
+const savedTheme = localStorage.getItem('portfolio-theme');
+applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(nextTheme);
+    localStorage.setItem('portfolio-theme', nextTheme);
+  });
+}
+
 /* ========== CURSOR ========== */
 const cursor = document.getElementById('cursor');
 const follower = document.getElementById('cursor-follower');
 let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
 
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX; mouseY = e.clientY;
-  cursor.style.left = mouseX + 'px';
-  cursor.style.top  = mouseY + 'px';
-});
-
-// Smooth follower
-(function animateFollower() {
-  followerX += (mouseX - followerX) * 0.12;
-  followerY += (mouseY - followerY) * 0.12;
-  follower.style.left = followerX + 'px';
-  follower.style.top  = followerY + 'px';
-  requestAnimationFrame(animateFollower);
-})();
-
-// Expand on interactive elements
-document.querySelectorAll('a, button, .skill-chip, .project-card, .social-btn').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
-    follower.style.width = '48px'; follower.style.height = '48px';
-    follower.style.opacity = '0.3';
+if (cursor && follower) {
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top  = mouseY + 'px';
   });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
-    follower.style.width = '32px'; follower.style.height = '32px';
-    follower.style.opacity = '0.5';
+
+  // Smooth follower
+  (function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    follower.style.left = followerX + 'px';
+    follower.style.top  = followerY + 'px';
+    requestAnimationFrame(animateFollower);
+  })();
+
+  // Expand on interactive elements
+  document.querySelectorAll('a, button, .skill-chip, .project-card, .social-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      follower.style.width = '48px'; follower.style.height = '48px';
+      follower.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      follower.style.width = '32px'; follower.style.height = '32px';
+      follower.style.opacity = '0.5';
+    });
   });
-});
+}
 
 /* ========== NAVBAR ========== */
 const navbar = document.getElementById('navbar');
@@ -327,6 +356,26 @@ document.querySelectorAll('.skill-chip').forEach(chip => {
 const style = document.createElement('style');
 style.textContent = '@keyframes rippleAnim{to{transform:translate(-50%,-50%) scale(3);opacity:0}}';
 document.head.appendChild(style);
+
+/* ========== PROJECTS SEE MORE TOGGLE ========== */
+const projectsGrid = document.querySelector('.projects-grid');
+const projectsMoreBtn = document.getElementById('projects-more-btn');
+
+if (projectsGrid && projectsMoreBtn) {
+  projectsMoreBtn.addEventListener('click', () => {
+    const isExpanded = projectsGrid.classList.toggle('expanded');
+    projectsMoreBtn.setAttribute('aria-expanded', String(isExpanded));
+    projectsMoreBtn.innerHTML = isExpanded
+      ? 'Show Less <i class="fas fa-chevron-up"></i>'
+      : 'See More <i class="fas fa-chevron-down"></i>';
+
+    if (isExpanded) {
+      projectsGrid.querySelectorAll('.project-extra').forEach(card => {
+        card.classList.add('visible');
+      });
+    }
+  });
+}
 
 /* ========== PAGE LOAD ANIMATION ========== */
 window.addEventListener('load', () => {
