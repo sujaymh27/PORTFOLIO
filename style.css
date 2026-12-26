@@ -130,6 +130,7 @@ button, input, textarea { font: inherit; }
 }
 
 .btn-primary,
+.btn-secondary,
 .btn-outline {
   display: inline-flex;
   align-items: center;
@@ -142,10 +143,20 @@ button, input, textarea { font: inherit; }
   font-weight: 600;
   letter-spacing: 0.35px;
   text-transform: uppercase;
-  transition: transform var(--transition), color var(--transition), background var(--transition);
+  transition: transform var(--transition), color var(--transition), background var(--transition), border-color var(--transition);
 }
 .btn-primary { background: var(--color-electric-iris); color: var(--color-on-primary); }
 .btn-primary:hover { transform: translateY(-2px); background: #5e33db; }
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-bone-white);
+  border: 1px solid var(--color-border-hover);
+}
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background: var(--color-surface-hover);
+  border-color: var(--color-electric-iris);
+}
 .btn-outline {
   background: transparent;
   color: var(--color-ash-gray);
@@ -153,6 +164,30 @@ button, input, textarea { font: inherit; }
   min-height: auto;
 }
 .btn-outline:hover { color: var(--color-bone-white); transform: translateY(-2px); }
+.detail-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.detail-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-bone-white);
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border-hover);
+  padding-bottom: 1px;
+  transition: color var(--transition), border-color var(--transition);
+}
+.detail-links a:hover {
+  color: var(--color-saffron-spark);
+  border-color: var(--color-saffron-spark);
+}
+.detail-sep {
+  color: var(--color-ash-gray);
+}
 
 .section-header {
   display: flex;
@@ -927,7 +962,8 @@ button, input, textarea { font: inherit; }
   .hero-name { font-size: 56px; }
   .hero-role { font-size: 24px; }
   .hero-actions { align-items: stretch; }
-  .btn-primary { width: 100%; }
+  .btn-primary,
+  .btn-secondary { width: 100%; }
   .hero-visual { display: none; }
   .scroll-indicator { display: none; }
 }
